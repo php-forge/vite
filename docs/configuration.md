@@ -67,8 +67,8 @@ development source paths, never filesystem paths.
 
 ## Manifest loading and cache
 
-`ManifestLoader` validates a manifest on first use and caches the parsed representation by absolute path and file metadata.
-It reloads the manifest after the file's inode, size, modification time, or change time changes.
+`ManifestLoader` validates a manifest on first use and caches the parsed representation by absolute path and file
+metadata. It reloads the manifest after the file's inode, size, modification time, or change time changes.
 
 For long-running processes that replace a manifest without changing observable metadata, explicitly clear the cache:
 
@@ -104,7 +104,7 @@ $html = HtmlRenderer::create()->render(
 ```
 
 Every `HtmlRenderOptions` modifier returns a new policy and leaves the original unchanged. See
-[Security and CSP](security.md) for the full attribute and nonce policy.
+[Security and CSP](content-security-policy.md) for the full attribute and nonce policy.
 
 ## Neutral asset collection
 

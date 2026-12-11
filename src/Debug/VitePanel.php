@@ -73,7 +73,7 @@ final class VitePanel extends Panel
 
         $count = count($components);
 
-        $mode = $count === 0 ? 'Unknown' : self::mode($modes[0] ?? 'unknown');
+        $mode = $count === 0 ? 'Unknown' : self::mode($modes[0]);
 
         foreach ($modes as $value) {
             if ($value !== ($modes[0] ?? null)) {

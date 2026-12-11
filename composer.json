@@ -30,18 +30,18 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.3",
-        "ui-awesome/html": "^0.6",
-        "php-forge/debug": "^0.4",
-        "psr/event-dispatcher": "^1.0"
+        "php-forge/debug": "^0.4.1",
+        "psr/event-dispatcher": "^1.0",
+        "ui-awesome/html": "^0.7.2"
     },
     "require-dev": {
         "infection/infection": "^0.35",
         "maglnet/composer-require-checker": "^4.1",
-        "php-forge/coding-standard": "^0.3",
+        "php-forge/coding-standard": "^0.3.5",
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-phpunit": "^2.0",
-        "phpstan/phpstan-strict-rules": "^2.0.3",
+        "phpstan/phpstan-strict-rules": "^2.1.3",
         "phpunit/phpunit": "^12.5",
         "xepozz/internal-mocker": "^1.4"
     },
@@ -58,6 +58,9 @@
     "extra": {
         "branch-alias": {
             "dev-main": "0.6.x-dev"
+        },
+        "skills": {
+            "source": "skills"
         }
     },
     "config": {
@@ -71,7 +74,7 @@
         "check-dependencies": "./vendor/bin/composer-require-checker check",
         "ecs": "./vendor/bin/ecs --fix",
         "mutation": "./vendor/bin/infection --threads=4 --ignore-msi-with-no-mutations --min-msi=100 --min-covered-msi=100",
-        "mutation-static": "./vendor/bin/infection --threads=4 --ignore-msi-with-no-mutations --min-msi=100 --min-covered-msi=100 --static-analysis-tool=phpstan --static-analysis-tool-options='--memory-limit=-1'",
+        "mutation-static": "php -d memory_limit=-1 ./vendor/bin/infection --initial-tests-php-options='-d memory_limit=-1' --test-framework-extra-args='-d memory_limit=-1' --threads=4 --ignore-msi-with-no-mutations --min-msi=100 --min-covered-msi=100 --static-analysis-tool=phpstan --static-analysis-tool-options='--memory-limit=-1'",
         "rector": "./vendor/bin/rector process",
         "static": "./vendor/bin/phpstan --memory-limit=-1",
         "tests": "./vendor/bin/phpunit"

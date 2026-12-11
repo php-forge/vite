@@ -7,9 +7,9 @@
 - [Composer](https://getcomposer.org/download/) 2.x.
 - A consumer-managed [Vite](https://vite.dev/) 5 or later installation when assets are built or served locally.
 
-The package has no runtime dependency on Yii, Inertia, React, Vue, Foxy, Node.js, or a JavaScript package manager.
-Its optional HTML rendering API uses the framework-agnostic [`ui-awesome/html`](https://github.com/ui-awesome/html)
-library, which includes `ui-awesome/html-helper` transitively.
+The package has no runtime dependency on Yii, Inertia, React, Vue, Foxy, Node.js, or a JavaScript package manager. Its
+optional HTML rendering API uses the framework-agnostic [`ui-awesome/html`](https://github.com/ui-awesome/html) library,
+which includes `ui-awesome/html-helper` transitively.
 
 ## Install the PHP package
 
@@ -19,8 +19,8 @@ composer require php-forge/vite:^0.5
 
 ## Configure the consuming project
 
-Install Vite and any desired plugins in the application with its chosen JavaScript package manager. The PHP package never
-modifies `package.json`, installs Vite, or runs a package manager.
+Install Vite and any desired plugins in the application with its chosen JavaScript package manager. The PHP package
+never modifies `package.json`, installs Vite, or runs a package manager.
 
 Production resolution requires Vite's client build manifest. Enable it in the application's Vite configuration:
 
@@ -38,9 +38,9 @@ export default defineConfig({
 });
 ```
 
-This configuration writes the manifest to `<project-root>/public/build/.vite/manifest.json`: `build.outDir` is relative to
-the Vite project root, and a string `build.manifest` value is relative to `build.outDir`. Pass that resulting absolute
-filesystem path to `ProductionConfiguration`.
+This configuration writes the manifest to `<project-root>/public/build/.vite/manifest.json`: `build.outDir` is relative
+to the Vite project root, and a string `build.manifest` value is relative to `build.outDir`. Pass that resulting
+absolute filesystem path to `ProductionConfiguration`.
 
 On Vite 5 and later, [`manifest: true`](https://vite.dev/config/build-options#build-manifest) defaults to the same
 `.vite/manifest.json` path. Always pass the concrete path your Vite configuration produces rather than assuming one.
