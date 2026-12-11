@@ -59,8 +59,8 @@ The example methods belong to the consuming application; they are not package AP
 ## Yii2 integration
 
 Register the facade as a component so Yii2 owns its lazy construction. `__construct()` is Yii2 container syntax and its
-values reach the framework-independent constructor unchanged; it is the same `$configuration` built above. The package never
-touches `Yii::getAlias()`, the service locator, or `yii\web\View`:
+values reach the framework-independent constructor unchanged; it is the same `$configuration` built above. The package
+never touches `Yii::getAlias()`, the service locator, or `yii\web\View`:
 
 ```php
 $config['components']['vite'] = [
@@ -76,7 +76,8 @@ echo HtmlRenderer::create()->render(Yii::$app->get('vite')->resolve());
 
 ## Yii3 integration
 
-Resolve the framework aliases in the application's dependency-injection configuration, then inject the same `Vite` class:
+Resolve the framework aliases in the application's dependency-injection configuration, then inject the same `Vite`
+class:
 
 ```php
 use PHPForge\Vite\Configuration\ProductionConfiguration;
@@ -94,8 +95,8 @@ static function (Aliases $aliases): Vite {
 };
 ```
 
-Yii2 and Yii3 therefore share the package API; only the application's path-resolution and container wiring differ.
-The `@public` alias must resolve to the `public` directory configured as `build.outDir`.
+Yii2 and Yii3 therefore share the package API; only the application's path-resolution and container wiring differ. The
+`@public` alias must resolve to the `public` directory configured as `build.outDir`.
 
 ## Application-provided development preamble
 
@@ -132,8 +133,8 @@ $configuration = DevelopmentConfiguration::create(
 $vite = Vite::create($configuration, entrypoints: ['resources/js/app.jsx']);
 ```
 
-Providers run in their configured order before `@vite/client` and the entrypoint scripts. The application owns the provider
-code and the matching Vite plugin dependency.
+Providers run in their configured order before `@vite/client` and the entrypoint scripts. The application owns the
+provider code and the matching Vite plugin dependency.
 
 ---
 

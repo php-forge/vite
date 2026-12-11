@@ -10,10 +10,8 @@ permissions:
 
 jobs:
   security:
-    uses: php-forge/actions/.github/workflows/security.yml@a574dbe95fc370db1b7b5ea546cd5ff5b70304d6 # v3.0.0
+    uses: yii2-framework/actions/.github/workflows/security.yml@4bd25373aa13fc03cc8407d4c2d6c125e51c5e37 # v2.0.10
     permissions:
       contents: read
-    with:
-      gitleaks-config: .github/linters/.gitleaks.toml
     secrets:
       GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}

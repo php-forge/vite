@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 0.5.3 Under development
 
+- docs(skills): add package-specific AI guidance, native discovery links and executable prompt scenarios.
+
 ## 0.5.2 September 25, 2026
 
 - docs: describe the explicit Yii2 `dispatchers` and Yii3 `params`/`events-web` debugger registration in `docs/debugging.md`.

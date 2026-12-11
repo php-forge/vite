@@ -1,0 +1,4 @@
+interface:
+  display_name: "PHP Forge Vite"
+  short_description: "Resolve Vite assets and render their HTML tags"
+  default_prompt: "Use $php-forge-vite to resolve Vite development or build-manifest assets and render their HTML tags."

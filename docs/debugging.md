@@ -13,17 +13,17 @@ do not invent completion events.
 
 ## Development wiring
 
-The package ships one collector and one panel, `PHPForge\Vite\Debug\ViteCollector` and
-`PHPForge\Vite\Debug\VitePanel`; the host never reimplements collection or presentation. In any framework: pass
-`ViteCollector` as the `eventDispatcher` of `Vite::create()` or register it as a listener of `AssetsResolved` on your
-dispatcher, and register the collector and `VitePanel` with your debugger under the ID `vite`. The debuggers name no
-provider package, so nothing is wired until the application declares it.
+The package ships one collector and one panel, `PHPForge\Vite\Debug\ViteCollector` and `PHPForge\Vite\Debug\VitePanel`;
+the host never reimplements collection or presentation. In any framework: pass `ViteCollector` as the `eventDispatcher`
+of `Vite::create()` or register it as a listener of `AssetsResolved` on your dispatcher, and register the collector and
+`VitePanel` with your debugger under the ID `vite`. The debuggers name no provider package, so nothing is wired until
+the application declares it.
 
 ### Yii3, three entries in the application configuration
 
 `yii3/debug` reads collectors and panels from its params and resolves the collector from the container, the same
-instance the event dispatcher calls. The container autowires `Psr\EventDispatcher\EventDispatcherInterface` into
-`Vite`, and `ViteCollector` has no constructor, so it needs no definition:
+instance the event dispatcher calls. The container autowires `Psr\EventDispatcher\EventDispatcherInterface` into `Vite`,
+and `ViteCollector` has no constructor, so it needs no definition:
 
 ```php
 use PHPForge\Vite\Debug\{ViteCollector, VitePanel};
@@ -59,8 +59,8 @@ $config['modules']['debug']['dispatchers']['vite'] = 'vite';
 The module writes the collector into the `eventDispatcher` constructor argument of the component definition before the
 request runs, without instantiating it; a component instantiated earlier is rejected with an explicit error. A
 dispatcher the definition already configures is kept: if the application owns a real PSR-14 dispatcher, register the
-collector as a listener on it and leave `vite` out of `dispatchers`; never replace a populated dispatcher with an
-empty one.
+collector as a listener on it and leave `vite` out of `dispatchers`; never replace a populated dispatcher with an empty
+one.
 
 The debugger groups the panel under Extensions. Disable it with `'enabled' => false` on both entries; removing
 `php-forge/vite` while the configuration still names its classes fails with an error naming the class.

@@ -84,7 +84,8 @@ final class VitePanelTest extends TestCase
             $paths,
             'The capture fixture directory must be readable.',
         );
-        self::assertNotEmpty(
+        self::assertNotSame(
+            [],
             $paths,
             'The complete-description fixtures must be present.',
         );

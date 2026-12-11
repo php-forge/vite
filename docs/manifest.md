@@ -1,8 +1,8 @@
 # Manifest resolution
 
 Production mode consumes Vite's client build manifest documented by the
-[backend integration guide](https://vite.dev/guide/backend-integration.html). The manifest is a JSON object whose keys are
-source entrypoints or generated chunk identifiers.
+[backend integration guide](https://vite.dev/guide/backend-integration.html). The manifest is a JSON object whose keys
+are source entrypoints or generated chunk identifiers.
 
 ## Supported chunk fields
 
@@ -21,8 +21,8 @@ The loader recognizes the current Vite chunk fields:
 | `dynamicImports` | `list<string>` | no       | Lazy manifest references.                         |
 
 Unknown chunk fields are accepted as forward-compatible input and ignored. Known fields must have the documented types.
-Every `file`, `css`, and `assets` value must be a safe relative build path. Every static or dynamic reference must identify
-another manifest entry.
+Every `file`, `css`, and `assets` value must be a safe relative build path. Every static or dynamic reference must
+identify another manifest entry.
 
 To build chunks directly, start from `ManifestChunk::create($key, $file)` and set optional fields with the matching
 `with*()` modifiers, each returning a new chunk.
@@ -41,7 +41,8 @@ Assets are deduplicated without sorting, so the first discovered location fixes 
 graphs terminate. Entrypoint scripts are never also emitted as modulepreload assets.
 
 `dynamicImports` are validated but left out of the initial page: the browser loads them when the dynamic import runs.
-`assets` is readable through `ManifestChunk::assets()` but never emitted, since no safe HTML tag can be inferred from it.
+`assets` is readable through `ManifestChunk::assets()` but never emitted, since no safe HTML tag can be inferred from
+it.
 
 ## Failure behavior
 
