@@ -30,9 +30,9 @@ $options = HtmlRenderOptions::create()
 ```
 
 Names must start with a letter or underscore and continue with letters, digits, underscores or hyphens. Values may be
-strings, integers, floats, booleans or `null`: `true` emits a valueless attribute, `false` and `null` omit it. Inline
-event handlers, `style`, required renderer attributes, nonce overrides and duplicate names (case-insensitive) are
-rejected.
+strings, integers, floats, booleans or `null`: `true` emits a valueless attribute, except on `data-*` and `aria-*`
+names, where it emits the value `"true"`; `false` and `null` omit the attribute. Inline event handlers, `style`,
+required renderer attributes, nonce overrides and duplicate names (case-insensitive) are rejected.
 
 A callback value replaces a per-type value with the same key.
 

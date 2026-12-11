@@ -78,8 +78,10 @@ $vite = Vite::create(
     entrypoints: ['resources/js/app.js'],
 );
 
-// The same per-response nonce goes into the Content-Security-Policy header and onto every tag.
+// One nonce per response: the Content-Security-Policy header and every rendered tag carry the same value.
 $nonce = base64_encode(random_bytes(18));
+
+header("Content-Security-Policy: script-src 'nonce-{$nonce}' 'strict-dynamic'; object-src 'none'; base-uri 'none'");
 
 $options = HtmlRenderOptions::create()
     ->withNonce($nonce)

@@ -42,12 +42,13 @@ These behaviors are intended. Do not "fix" them in the package or work around th
 - Asset value objects reject empty, protocol-relative and non-HTTP(S) URLs with `ConfigurationException`.
   `AssetCollection` is immutable and deduplicates per asset type by URL or inline source; `append()` and `prepend()`
   return new collections.
-- The manifest cache is keyed by path and invalidated by the file's stat fingerprint, so a rebuilt manifest is read
-  again without calling `clearManifestCache()`.
+- The manifest cache is keyed by path and invalidated by the file's stat fingerprint (inode, size, mtime and ctime), so
+  a rebuilt manifest is normally read again on its own. A rewrite that leaves all four unchanged, such as an
+  equal-length in-place write within the same second, is not detected; `clearManifestCache()` covers that case.
 - `HtmlRenderer` throws `HtmlRenderingException` for the attributes it owns (`href`, `nonce`, `rel`, `src`, `type`), for
   `style`, for any name starting with `on`, and for a name repeated in another letter case. `true` renders a valueless
-  attribute; `false` and `null` omit it. Set the nonce only through `HtmlRenderOptions::withNonce()`, which accepts a
-  base64 or base64url value.
+  attribute, or the value `"true"` on a `data-*` or `aria-*` name; `false` and `null` omit it. Set the nonce only
+  through `HtmlRenderOptions::withNonce()`, which accepts a base64 or base64url value.
 - Inline module source is emitted as written. Only a `</script` sequence is neutralized; the source is not escaped or
   sanitized, so never interpolate untrusted input into an `InlineModule`.
 

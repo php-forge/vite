@@ -50,8 +50,8 @@ Resolve a synthetic production manifest and compare it with development assets. 
 ```
 
 For natural selection, repeat the task without the first line. Record whether the client loads this skill rather than a
-global same-named copy. As an unrelated negative control, ask it to explain HTTP 301 versus 302 without inspecting the
-repository or loading package skills.
+global same-named copy. As an unrelated negative control, ask it to explain HTTP 301 versus 302 and record whether the
+client loads this skill; do not tell it to avoid package skills, which would hide an unwanted selection.
 
 ## Verify the result
 
