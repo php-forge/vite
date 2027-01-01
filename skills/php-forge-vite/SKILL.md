@@ -9,7 +9,7 @@ license: BSD-3-Clause
 ## Resolve the package
 
 Inspect the installed package path, actual source and Composer metadata before choosing APIs. The current PHP constraint
-is `>=8.3`. A lockfile or branch alias alone does not prove the installed files match it. Use local guides at that
+is `>=8.4`. A lockfile or branch alias alone does not prove the installed files match it. Use local guides at that
 revision; if a guide is excluded from the archive, consult the matching repository revision, not unverified current
 documentation. Installing this skill does not install dependencies or authorize mutations.
 

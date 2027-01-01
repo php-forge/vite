@@ -2,10 +2,10 @@
 
 ## Requirements
 
-- [PHP](https://www.php.net/downloads) 8.3 or later.
+- [PHP](https://www.php.net/downloads) `8.4` or later.
 - The `mbstring` PHP extension.
-- [Composer](https://getcomposer.org/download/) 2.x.
-- A consumer-managed [Vite](https://vite.dev/) 5 or later installation when assets are built or served locally.
+- [Composer](https://getcomposer.org/download/) `2.x`.
+- A consumer-managed [Vite](https://vite.dev/) `5` or later installation when assets are built or served locally.
 
 The package has no runtime dependency on Yii, Inertia, React, Vue, Foxy, Node.js, or a JavaScript package manager. Its
 optional HTML rendering API uses the framework-agnostic [`ui-awesome/html`](https://github.com/ui-awesome/html) library,
