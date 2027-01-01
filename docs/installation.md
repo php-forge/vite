@@ -14,7 +14,7 @@ which includes `ui-awesome/html-helper` transitively.
 ## Install the PHP package
 
 ```bash
-composer require php-forge/vite:^0.5
+composer require php-forge/vite:^0.6
 ```
 
 ## Configure the consuming project
