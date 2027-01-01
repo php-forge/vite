@@ -6,7 +6,8 @@ namespace PHPForge\Vite\Html;
 
 use PHPForge\Vite\Asset\{AssetCollection, AssetInterface, InlineModule, ModulePreload, ModuleScript, Stylesheet};
 use PHPForge\Vite\Exception\{HtmlRenderingException, Message};
-use UIAwesome\Html\Metadata\{Link, Script};
+use uiawesome\html\core\Markup;
+use uiawesome\html\metadata\{Link, Script};
 
 use function implode;
 use function is_bool;
@@ -152,7 +153,7 @@ final class HtmlRenderer
             $asset instanceof InlineModule => Script::tag()
                 ->attributes($this->attributesFor($asset, $options))
                 ->type('module')
-                ->html(str_ireplace('</script', '<\\/script', $asset->source))
+                ->content(new Markup(str_ireplace('</script', '<\\/script', $asset->source)))
                 ->render(),
         };
     }
